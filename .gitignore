@@ -1,0 +1,18 @@
+# Nested package checkouts (each has its own git remote)
+/account/
+/l10n-ke/
+/etims/
+/filament/
+/docs/
+/kfs/
+
+# Local / tooling
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.swp
+*~
