@@ -14,9 +14,9 @@ This directory is the **workspace meta repo** (handoff, certification, [plans](p
 
 See [HANDOFF.md](HANDOFF.md) for current architecture, [CERTIFICATION.md](CERTIFICATION.md) for the Kenya TIS boundary, and [plans/](plans/) for Cursor plans.
 
-**Status:** Company tenancy + Settings Apps panel + module dependency rules + eTIMS company settings merged to `main` (18 Dec 2026). VSCU driver stub (`VANADI_ETIMS_DRIVER=vscu`).
+**Status:** Company tenancy + Settings Apps panel + module dependency rules + eTIMS company settings merged to `main` (18 Dec 2026). VSCU driver stub (`VANADI_ETIMS_DRIVER=vscu`). Odoo-style invoice shell, document layout, chatter preview, and the flexible-modal hang fix are in local package trees as of 19 Dec 2026 — see [HANDOFF.md](HANDOFF.md).
 
-**Next:** Starlight Settings/Apps docs, bank recon UI, Packagist publish, certified VSCU signer.
+**Next:** Land the invoice-shell PRs, Starlight Settings/Apps docs, bank recon UI, Packagist publish, certified VSCU signer.
 
 Local path deps (from `etims` while developing side-by-side):
 
