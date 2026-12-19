@@ -16,7 +16,7 @@ todos:
     status: completed
   - id: "handoff-prs"
     content: "Persist handoff, commit package work, open PRs"
-    status: in_progress
+    status: completed
 isProject: false
 ---
 

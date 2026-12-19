@@ -220,4 +220,17 @@ Verified 19 Dec 2026: account Pest 73 passed; INV/0001 Register payment open/clo
 | filament | https://github.com/vanadiphp/filament/pull/1 |
 | filament-chrome-demo | https://github.com/coolsam726/filament-chrome-demo/pull/1 |
 
+**Invoice shell PRs (opened 19 Dec 2026)**
+
+| Repo | PR |
+|---|---|
+| workspace | https://github.com/vanadiphp/workspace/pull/1 |
+| account | https://github.com/vanadiphp/account/pull/2 |
+| l10n-ke | https://github.com/vanadiphp/l10n-ke/pull/2 |
+| filament-chatter | https://github.com/coolsam726/filament-chatter/pull/21 |
+| filament-grid | https://github.com/coolsam726/filament-grid/pull/15 |
+| filament-chrome-demo | https://github.com/coolsam726/filament-chrome-demo/pull/2 |
+| filament-form-shell | https://github.com/coolsam726/filament-form-shell (initial `main`; no prior remote) |
+| filament-flexible-modal | https://github.com/coolsam726/filament-flexible-modal (initial `main`; no prior remote) |
+
 Starlight docs next. Invoice shell plan: [`plans/odoo_invoice_shell_b7e4c1a2.plan.md`](plans/odoo_invoice_shell_b7e4c1a2.plan.md). Other plans live under [`plans/`](plans/).
