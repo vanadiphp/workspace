@@ -1,6 +1,6 @@
 # Vanadi (`vanadiphp`) — current-state handoff
 
-**Date:** 18 Dec 2026  
+**Date:** 19 Dec 2026  
 **Workspace:** `/home/smaosa/Projects/vanadiphp`  
 **Brand:** Vanadi · Packagist vendor **`vanadiphp`** · PHP namespaces `Vanadi\…`  
 **Author:** Sam Maosa (`coolsam726` on GitHub)  
@@ -12,7 +12,7 @@ Do not recreate the packages. Continue from this tree (`php`, `composer`, `git`,
 
 ## One-line status
 
-Domain packages **account → l10n-ke → etims** plus composition root **`vanadiphp/filament`**: **Settings** panel owns Apps (`/settings/{company}`); **Accounting** is books only. Module self-registration, Odoo-style **per-Company Apps** with dependency uninstall/cascade, eTIMS company settings + soft sync when KRA PIN missing. Company Filament tenancy remains. Demo: Admin = chrome/catalog; Settings = Apps; Accounting = Vanadi books. **Tenancy + Settings/Apps PRs merged to `main` (18 Dec 2026).** **Next:** Starlight panel-modularity guide; certified VSCU; Packagist tags.
+Domain packages **account → l10n-ke → etims** plus composition root **`vanadiphp/filament`**: **Settings** panel owns Apps (`/settings/{company}`); **Accounting** is books only. Tenancy + Settings/Apps merged 18 Dec 2026. **19 Dec 2026:** Odoo-style invoice shell (form-shell, chatter preview, document layout, flexible payment modal) is implemented in local trees; flexible-modal hang that exhausted RAM/swap is fixed. **Next:** land those PRs; Starlight panel-modularity guide; certified VSCU; Packagist tags.
 
 ---
 
@@ -29,6 +29,17 @@ Domain packages **account → l10n-ke → etims** plus composition root **`vanad
 **Dependency order:** `etims` → `l10n-ke` → `account` (path repos in each package’s `composer.json` for local develop).
 
 **TIS certification boundary:** only these three packages — see [`CERTIFICATION.md`](CERTIFICATION.md). Horizontal Coolsam Filament plugins stay outside that boundary.
+
+Invoice UI plugins (path repos from the demo):
+
+| Local path | Composer | Notes |
+|---|---|---|
+| `/home/smaosa/Projects/filament-chatter` | `coolsam/filament-chatter` | Side pane: Activity or host preview |
+| `/home/smaosa/Projects/filament-form-shell` | `coolsam/filament-form-shell` | Odoo record-page shell |
+| `/home/smaosa/Projects/filament-flexible-modal` | `coolsam/filament-flexible-modal` | Drag / resize / fullscreen action modals |
+| `/home/smaosa/Projects/filament-grid` | `coolsam/filament-grid` | Invoice line notebook |
+
+Full invoice-shell notes: [`plans/odoo_invoice_shell_b7e4c1a2.plan.md`](plans/odoo_invoice_shell_b7e4c1a2.plan.md).
 
 Workspace meta (this folder’s git repo): `README.md`, `CERTIFICATION.md`, this `HANDOFF.md`, [`plans/`](plans/). Nested package dirs are gitignored — each has its own remote.
 
@@ -154,12 +165,27 @@ flowchart LR
 
 ---
 
+## Invoice shell (19 Dec 2026)
+
+Odoo-like invoice UX on `account.move`. Demo URL: `http://127.0.0.1:8000/accounting/nairobi-demo-traders/moves/1/edit`.
+
+- Optional plugins: `MovePages` picks chatter / form-shell pages only when those packages exist. Use `trait_exists` for traits.
+- `MoveResource::$slug = 'moves'` — do not let `ChatterMoveResource` rename routes to `moves/chatter-moves`.
+- Status tracker: Partial highlights the last step labeled **Partially paid**. Totals are two decimals via `Money::round()`.
+- Chatter side pane hosts `invoice-preview-pane`. Form-shell split CSS must keep the invoice sheet from collapsing the form.
+- Flexible modal hang: document-wide class observer + unconditional `classList.remove()` looped after the first modal open. Fixed in `filament-flexible-modal/resources/js/flexible-modal.js` (`windowNeedsReset`, scan only modal mutations, disconnect observer while scanning). Hard-refresh after pulling JS.
+- Kenya chart install is idempotent.
+
+Verified 19 Dec 2026: account Pest 73 passed; INV/0001 Register payment open/close stayed responsive; heap ~12 MB; swap 0.
+
 ## Follow-ups (priority)
 
-1. **Docs site:** tenancy install section + Settings/Apps + panel-modularity guide (modular `vanadiphp/filament` vs à la carte plugins); Pages deploy when tags land.
-2. Certified VSCU signer + KRA soak.
-3. Bank recon UI; Packagist tags.
-4. Fix any orphaned company modules (Accounting uninstalled while children still “Installed”) via Settings → Apps.
+1. Land invoice-shell PRs (account, l10n-ke, chatter, grid, form-shell, flexible-modal, demo, workspace handoff).
+2. **Docs site:** tenancy install section + Settings/Apps + panel-modularity guide (modular `vanadiphp/filament` vs à la carte plugins); Pages deploy when tags land.
+3. Certified VSCU signer + KRA soak.
+4. Bank recon UI; Packagist tags.
+5. Fix any orphaned company modules (Accounting uninstalled while children still “Installed”) via Settings → Apps.
+6. Remaining invoice polish if still open: draft move 3, create-invoice shell, print, document layout.
 
 ---
 
@@ -179,7 +205,7 @@ flowchart LR
 | Package | Pest (approx.) |
 |---|---|
 | filament | PanelBuilder / ModuleAccess / ModuleDependencies / Apps (~19 Pest) |
-| account | tenancy + AccountModule presentation (PR #1 merged) |
+| account | tenancy + AccountModule presentation (PR #1 merged); invoice presentation Pest 73 passed locally 19 Dec 2026 |
 | l10n-ke | Branch tenancy + L10nKeModule (PR #1 merged) |
 | etims | Company settings + soft credential errors (~58 Pest; PR #1 merged) |
 | filament-chrome-demo | Chrome smoke + Vanadi Settings Apps smoke (9 tests; PR #1 merged) |
@@ -194,4 +220,17 @@ flowchart LR
 | filament | https://github.com/vanadiphp/filament/pull/1 |
 | filament-chrome-demo | https://github.com/coolsam726/filament-chrome-demo/pull/1 |
 
-Starlight docs next. Plans for this workstream live under [`plans/`](plans/).
+**Invoice shell PRs (opened 19 Dec 2026)**
+
+| Repo | PR |
+|---|---|
+| workspace | https://github.com/vanadiphp/workspace/pull/1 |
+| account | https://github.com/vanadiphp/account/pull/2 |
+| l10n-ke | https://github.com/vanadiphp/l10n-ke/pull/2 |
+| filament-chatter | https://github.com/coolsam726/filament-chatter/pull/21 |
+| filament-grid | https://github.com/coolsam726/filament-grid/pull/15 |
+| filament-chrome-demo | https://github.com/coolsam726/filament-chrome-demo/pull/2 |
+| filament-form-shell | https://github.com/coolsam726/filament-form-shell (initial `main`; no prior remote) |
+| filament-flexible-modal | https://github.com/coolsam726/filament-flexible-modal (initial `main`; no prior remote) |
+
+Starlight docs next. Invoice shell plan: [`plans/odoo_invoice_shell_b7e4c1a2.plan.md`](plans/odoo_invoice_shell_b7e4c1a2.plan.md). Other plans live under [`plans/`](plans/).
